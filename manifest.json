@@ -1,0 +1,23 @@
+{
+    "name": "汉字射击大作战",
+    "short_name": "汉字射击",
+    "description": "看拼音选字·看字选拼音·升级武器·消灭敌人 —— 基于人教版小学语文教材的认字射击游戏",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#B3E5FC",
+    "theme_color": "#0277BD",
+    "lang": "zh-CN",
+    "icons": [
+        {
+            "src": "/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="汉字射击">
+    <meta name="theme-color" content="#0277BD">
+    <meta name="description" content="看拼音选字·看字选拼音·升级武器·消灭敌人 —— 基于人教版小学语文教材的认字射击游戏">
+    <title>汉字射击大作战</title>
+    <link rel="icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas 游戏画面 -->
+        <canvas id="game-canvas" width="900" height="700"></canvas>
+
+        <!-- 主菜单层 -->
+        <div id="menu-layer" class="overlay active">
+            <div class="card">
+                <h1 class="title">汉字射击大作战</h1>
+                <p class="subtitle">看拼音选字 · 看字选拼音 · 升级武器 · 消灭敌人</p>
+                <div class="grade-selector">
+                    <p class="select-label">选择年级</p>
+                    <div class="grade-buttons" id="grade-buttons">
+                        <button class="grade-btn" data-grade="1">一年级</button>
+                        <button class="grade-btn" data-grade="2">二年级</button>
+                        <button class="grade-btn" data-grade="3">三年级</button>
+                        <button class="grade-btn" data-grade="4">四年级</button>
+                        <button class="grade-btn" data-grade="5">五年级</button>
+                        <button class="grade-btn" data-grade="6">六年级</button>
+                        <button class="grade-btn all" data-grade="all">全部年级</button>
+                    </div>
+                </div>
+                <div class="mode-selector">
+                    <p class="select-label">题目类型</p>
+                    <div class="mode-buttons" id="mode-buttons">
+                        <button class="mode-btn active" data-mode="mixed">混合模式</button>
+                        <button class="mode-btn" data-mode="char">看拼音选字</button>
+                        <button class="mode-btn" data-mode="pinyin">看字选拼音</button>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">开始游戏</button>
+                <div class="high-score">最高分：<span id="high-score">0</span></div>
+            </div>
+        </div>
+
+        <!-- HUD 层（游戏中） -->
+        <div id="hud-layer" class="hud">
+            <div class="hud-top">
+                <div class="hud-left">
+                    <div class="score-box">分数 <span id="score">0</span></div>
+                    <div class="level-box">等级 <span id="level">1</span></div>
+                </div>
+                <div class="hud-right">
+                    <div class="combo-box" id="combo-box">连击 ×<span id="combo">0</span></div>
+                    <div class="weapon-box">武器 <span id="weapon-name">普通子弹</span></div>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="enemy-progress">
+                    <div class="progress-label">敌人距离</div>
+                    <div class="progress-bar"><div class="progress-fill" id="enemy-progress"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 升级提示层 -->
+        <div id="upgrade-layer" class="overlay">
+            <div class="upgrade-card">
+                <h2 class="upgrade-title">武器升级！</h2>
+                <div class="upgrade-weapon" id="upgrade-weapon-name">双发子弹</div>
+                <div class="upgrade-level">等级 <span id="upgrade-level">2</span></div>
+            </div>
+        </div>
+
+        <!-- 结算层 -->
+        <div id="gameover-layer" class="overlay">
+            <div class="card">
+                <h2 class="gameover-title">游戏结束</h2>
+                <div class="final-score">最终得分</div>
+                <div class="score-number" id="final-score">0</div>
+                <div class="stats">
+                    <div class="stat-item">答对 <span id="stat-correct">0</span> 题</div>
+                    <div class="stat-item">答错 <span id="stat-wrong">0</span> 题</div>
+                    <div class="stat-item">最高等级 <span id="stat-level">1</span></div>
+                    <div class="stat-item">最高连击 <span id="stat-combo">0</span></div>
+                </div>
+                <div class="gameover-buttons">
+                    <button id="restart-btn" class="primary-btn">再来一局</button>
+                    <button id="menu-btn" class="secondary-btn">返回菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 暂停层 -->
+        <div id="pause-layer" class="overlay">
+            <div class="card">
+                <h2 class="pause-title">游戏暂停</h2>
+                <button id="resume-btn" class="primary-btn">继续游戏</button>
+                <button id="quit-btn" class="secondary-btn">返回菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS 模块（按依赖顺序加载） -->
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/entities.js"></script>
+    <script src="js/weapons.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(function() {
+                console.log('[SW] Service Worker 注册成功');
+            });
+        }
+    </script>
+</body>
+</html>

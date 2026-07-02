@@ -1,0 +1,7 @@
+scripts/
+*.pyc
+__pycache__/
+.plans/
+.workbuddy/
+*.png.tmp*
+A_cute_cartoon_*.png
